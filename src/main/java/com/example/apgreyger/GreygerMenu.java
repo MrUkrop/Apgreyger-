@@ -101,4 +101,35 @@ public class GreygerMenu {
             }
             ItemStack reward = new ItemStack(next, input.getAmount());
             inv.setItem(INPUT_SLOT, reward);
-            player.playSound(player.getLocation(), Sound.ENTITY_PLAY
+            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+            player.sendMessage("§a§lВЫ ВЫИГРАЛИ! §7Предмет улучшен до §f" + next.name());
+        } else {
+            player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 0.8f);
+            player.sendMessage("§c§lВЫ ПРОИГРАЛИ! §7Предмет исчез.");
+        }
+    }
+
+    public static void onClose(Player player, Inventory inv) {
+        ItemStack input = inv.getItem(INPUT_SLOT);
+        if (input != null && !input.getType().isAir()) {
+            player.getInventory().addItem(input);
+        }
+    }
+
+    private static ItemStack createItem(Material material, String name, List<String> lore) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text(name));
+            if (lore != null) {
+                List<Component> loreComponents = new ArrayList<>();
+                for (String line : lore) {
+                    loreComponents.add(Component.text(line));
+                }
+                meta.lore(loreComponents);
+            }
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+}
