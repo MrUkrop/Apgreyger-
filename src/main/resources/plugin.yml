@@ -1,0 +1,8 @@
+name: ApGreyger
+version: 1.0.0
+main: com.example.apgreyger.ApGreygerPlugin
+api-version: '1.21'
+commands:
+  apgreyger:
+    description: Открыть меню казино улучшения предметов
+    usage: /apgreyger
